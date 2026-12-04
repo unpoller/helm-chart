@@ -37,7 +37,8 @@ jobs:
           echo "chart ${{ steps.chart-version.outputs.result }}"
 
       - name: Install helm-unittest
-        run: helm plugin install https://github.com/helm-unittest/helm-unittest.git --version v1.2.1
+        # Helm 4 verifies plugin signatures. A git checkout has no provenance file.
+        run: helm plugin install https://github.com/helm-unittest/helm-unittest.git --version v1.2.1 --verify=false
 
       - name: Install kubeconform
         run: |
