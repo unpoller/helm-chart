@@ -34,6 +34,9 @@ podLabels: {}
 podSecurityContext: {}
   # fsGroup: 2000
 
+# should be set to "false" (with quotation) if k8s 1.36 or newer is used
+hostUsers: ""
+
 securityContext: {}
   # capabilities:
   #   drop:
